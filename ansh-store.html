@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANSH KIRANA STORE | अंश किराना स्टोर</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f7f4;
+color:#24302b;
+}
+
+header{
+background:linear-gradient(120deg,#073b32,#087f5b);
+color:white;
+padding:22px 15px;
+text-align:center;
+}
+
+.logo{font-size:29px;font-weight:bold}
+.sub{margin-top:7px;color:#d9ffe8}
+
+.search{
+width:95%;max-width:600px;
+padding:14px;border:0;border-radius:12px;
+margin-top:18px;font-size:16px;
+}
+
+.topbtn{
+padding:11px 18px;border:0;
+border-radius:9px;background:#ffd54f;
+margin-top:12px;font-weight:bold;
+cursor:pointer;
+}
+
+.banner{
+margin:15px;padding:30px 15px;
+border-radius:17px;text-align:center;
+color:#fff;
+background:linear-gradient(120deg,#ff8f00,#e65100);
+}
+
+.banner h2{font-size:25px;margin-bottom:10px}
+.banner p{line-height:1.6}
+
+.section-title{
+text-align:center;padding:20px 10px;
+color:#075c43;
+}
+
+.categories{
+display:flex;gap:9px;overflow-x:auto;
+padding:10px 12px;
+}
+
+.categories button{
+border:0;background:white;
+border-radius:25px;padding:12px 17px;
+white-space:nowrap;cursor:pointer;
+box-shadow:0 2px 5px #0001;
+}
+
+.categories button.active{
+background:#087f5b;color:white;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;padding:12px;
+}
+
+.product{
+background:white;border-radius:13px;
+overflow:hidden;text-align:center;
+box-shadow:0 3px 10px #00000010;
+padding-bottom:12px;
+}
+
+.product img{
+width:100%;height:125px;
+object-fit:cover;background:#eee;
+}
+
+.product h3{font-size:15px;margin:9px 4px}
+.eng{font-size:12px;color:#777;margin-bottom:8px}
+
+.price{
+color:#087f5b;font-size:18px;
+font-weight:bold;margin:7px;
+}
+
+.unit{font-size:11px;color:#777}
+
+.add{
+background:#087f5b;color:white;
+border:0;border-radius:7px;
+padding:10px;width:90%;
+cursor:pointer;font-weight:bold;
+}
+
+.cart{
+margin:15px;padding:18px;
+background:white;border-radius:14px;
+}
+
+.cart h2{color:#087f5b;margin-bottom:12px}
+
+.cart-item{
+display:flex;justify-content:space-between;
+gap:8px;padding:10px 0;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+.qty button{
+padding:4px 9px;margin:0 3px;
+border:0;border-radius:4px;
+background:#e2f3e9;cursor:pointer;
+}
+
+.total{
+font-size:20px;font-weight:bold;
+margin:18px 0;color:#087f5b;
+}
+
+.order{
+width:100%;padding:15px;
+border:0;border-radius:9px;
+background:#20a653;color:white;
+font-size:17px;font-weight:bold;
+cursor:pointer;
+}
+
+.empty{text-align:center;padding:20px;color:#777}
+
+footer{
+margin-top:25px;background:#073b32;
+color:white;text-align:center;
+padding:25px 12px;line-height:2;
+}
+
+footer a{color:#ffe082}
+
+@media(min-width:650px){
+.products{grid-template-columns:repeat(4,1fr);padding:20px}
+.product img{height:170px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🛒 ANSH KIRANA STORE</div>
+<div class="sub">अंश किराना स्टोर | हर सामान, सही दाम</div>
+<div class="sub">Your Daily Needs, All in One Place</div>
+
+<input class="search" id="search"
+placeholder="सामान खोजें / Search Products..."
+oninput="showProducts()">
+
+<br>
+<button class="topbtn"
+onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+🛒 My Cart / मेरा कार्ट (<span id="count">0</span>)
+</button>
+</header>
+
+<div class="banner">
+<h2>अंश किराना स्टोर में आपका स्वागत है!</h2>
+<p>Welcome to Ansh Kirana Store</p>
+<p>राशन, मसाले, तेल, साबुन, बिस्कुट, चॉकलेट और रोजमर्रा का सारा सामान।</p>
+<p>सब कुछ एक ही जगह!</p>
+</div>
+
+<h2 class="section-title">🛍️ सामान की कैटेगरी / Categories</h2>
+
+<div class="categories">
+<button class="active" onclick="filter('सभी',this)">सभी / All</button>
+<button onclick="filter('राशन',this)">राशन / Grocery</button>
+<button onclick="filter('मसाले',this)">मसाले / Spices</button>
+<button onclick="filter('तेल',this)">तेल / Oil</button>
+<button onclick="filter('स्नैक्स',this)">स्नैक्स / Snacks</button>
+<button onclick="filter('सफाई',this)">सफाई / Cleaning</button>
+<button onclick="filter('पर्सनल केयर',this)">पर्सनल केयर</button>
+<button onclick="filter('अन्य',this)">अन्य / Others</button>
+</div>
+
+<h2 class="section-title">हमारे प्रोडक्ट / Our Products</h2>
+
+<div class="products" id="products"></div>
+
+<div class="cart" id="cart">
+<h2>🛒 Shopping Cart / आपका कार्ट</h2>
+<div id="cartItems" class="empty">आपका कार्ट खाली है।</div>
+<div class="total">कुल / Total: ₹<span id="total">0</span></div>
+<button class="order" onclick="orderWhatsApp()">
+WhatsApp पर ऑर्डर करें / Order on WhatsApp
+</button>
+</div>
+
+<footer>
+<h2>ANSH KIRANA STORE</h2>
+<p>अंश किराना स्टोर</p>
+<p>📍 पता / Address: Rajpur Main Road</p>
+<p>📱 Mobile / WhatsApp: 8409972799</p>
+<p>आपकी सेवा में हमेशा तत्पर</p>
+<p>Thank You For Shopping With Us!</p>
+</footer>
+
+<script>
+
+// सभी कीमतें उदाहरण के लिए हैं।
+// दुकान के वास्तविक रेट के अनुसार बदल सकते हैं।
+
+const products = [
+
+{name:"गेहूं का आटा",en:"Wheat Flour",price:40,unit:"1 kg",cat:"राशन",emoji:"🌾",photo:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"},
+{name:"बासमती चावल",en:"Basmati Rice",price:100,unit:"1 kg",cat:"राशन",emoji:"🍚",photo:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"},
+{name:"साधारण चावल",en:"Regular Rice",price:50,unit:"1 kg",cat:"राशन",emoji:"🍚",photo:"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400"},
+{name:"अरहर दाल",en:"Toor Dal",price:130,unit:"1 kg",cat:"राशन",emoji:"🫘",photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"},
+{name:"मसूर दाल",en:"Masoor Dal",price:100,unit:"1 kg",cat:"राशन",emoji:"🫘",photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"},
+{name:"चना दाल",en:"Chana Dal",price:85,unit:"1 kg",cat:"राशन",emoji:"🫘",photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"},
+{name:"मूंग दाल",en:"Moong Dal",price:120,unit:"1 kg",cat:"राशन",emoji:"🫘",photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"},
+{name:"उड़द दाल",en:"Urad Dal",price:125,unit:"1 kg",cat:"राशन",emoji:"🫘",photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"},
+{name:"बेसन",en:"Gram Flour",price:90,unit:"1 kg",cat:"राशन",emoji:"🥣",photo:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"},
+{name:"सूजी",en:"Semolina",price:45,unit:"1 kg",cat:"राशन",emoji:"🥣",photo:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"},
+{name:"मैदा",en:"Maida Flour",price:40,unit:"1 kg",cat:"राशन",emoji:"🌾",photo:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"},
+{name:"चीनी",en:"Sugar",price:45,unit:"1 kg",cat:"राशन",emoji:"🍬",photo:"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400"},
+{name:"नमक",en:"Salt",price:22,unit:"1 kg",cat:"राशन",emoji:"🧂",photo:"https://images.unsplash.com/photo-1518110925495-5fe2fda0442d?w=400"},
+{name:"गुड़",en:"Jaggery",price:60,unit:"1 kg",cat:"राशन",emoji:"🍯",photo:"https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400"},
+
+{name:"हल्दी पाउडर",en:"Turmeric Powder",price:40,unit:"100 g",cat:"मसाले",emoji:"🟡",photo:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400"},
+{name:"लाल मिर्च पाउडर",en:"Red Chilli Powder",price:45,unit:"100 g",cat:"मसाले",emoji:"🌶️",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+{name:"धनिया पाउडर",en:"Coriander Powder",price:35,unit:"100 g",cat:"मसाले",emoji:"🌿",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+{name:"जीरा",en:"Cumin Seeds",price:40,unit:"100 g",cat:"मसाले",emoji:"🌿",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+{name:"गरम मसाला",en:"Garam Masala",price:55,unit:"100 g",cat:"मसाले",emoji:"🥘",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+{name:"काली मिर्च",en:"Black Pepper",price:65,unit:"100 g",cat:"मसाले",emoji:"⚫",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+{name:"राई",en:"Mustard Seeds",price:25,unit:"100 g",cat:"मसाले",emoji:"🌱",photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"},
+
+{name:"सरसों तेल",en:"Mustard Oil",price:160,unit:"1 litre",cat:"तेल",emoji:"🫗",photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400"},
+{name:"रिफाइंड तेल",en:"Refined Oil",price:145,unit:"1 litre",cat:"तेल",emoji:"🫗",photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400"},
+{name:"देसी घी",en:"Desi Ghee",price:650,unit:"1 litre",cat:"तेल",emoji:"🧈",photo:"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400"},
+
+{name:"चाय पत्ती",en:"Tea Leaves",price:120,unit:"250 g",cat:"राशन",emoji:"☕",photo:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400"},
+{name:"कॉफी",en:"Coffee",price:150,unit:"100 g",cat:"राशन",emoji:"☕",photo:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400"},
+
+{name:"बिस्कुट",en:"Biscuits",price:10,unit:"1 packet",cat:"स्नैक्स",emoji:"🍪",photo:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400"},
+{name:"चॉकलेट",en:"Chocolate",price:20,unit:"1 piece",cat:"स्नैक्स",emoji:"🍫",photo:"https://images.unsplash.com/photo-1548907040-4d42d9b9f5d8?w=400"},
+{name:"चिप्स",en:"Potato Chips",price:20,unit:"1 packet",cat:"स्नैक्स",emoji:"🥔",photo:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400"},
+{name:"कुरकुरे",en:"Kurkure",price:20,unit:"1 packet",cat:"स्नैक्स",emoji:"🌽",photo:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400"},
+{name:"नमकीन",en:"Namkeen",price:40,unit:"200 g",cat:"स्नैक्स",emoji:"🥨",photo:"https://images.unsplash.com/photo-1621939514649-280e2aa3e1c5?w=400"},
+{name:"टॉफी",en:"Toffee",price:1,unit:"1 piece",cat:"स्नैक्स",emoji:"🍬",photo:"https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=400"},
+{name:"नूडल्स",en:"Instant Noodles",price:15,unit:"1 packet",cat:"स्नैक्स",emoji:"🍜",photo:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400"},
+
+{name:"नहाने का साबुन",en:"Bathing Soap",price:35,unit:"1 piece",cat:"पर्सनल केयर",emoji:"🧼",photo:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400"},
+{name:"शैम्पू",en:"Shampoo",price:2,unit:"1 sachet",cat:"पर्सनल केयर",emoji:"🧴",photo:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"},
+{name:"टूथपेस्ट",en:"Toothpaste",price:55,unit:"1 pack",cat:"पर्सनल केयर",emoji:"🪥",photo:"https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400"},
+{name:"हेयर ऑयल",en:"Hair Oil",price:75,unit:"1 bottle",cat:"पर्सनल केयर",emoji:"🧴",photo:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"},
+{name:"कंघी",en:"Hair Comb",price:20,unit:"1 piece",cat:"पर्सनल केयर",emoji:"🪮",photo:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400"},
+{name:"फेस क्रीम",en:"Face Cream",price:80,unit:"1 pack",cat:"पर्सनल केयर",emoji:"🧴",photo:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"},
+
+{name:"कपड़े धोने का सर्फ",en:"Washing Powder",price:60,unit:"1 kg",cat:"सफाई",emoji:"🫧",photo:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400"},
+{name:"डिशवॉश बार",en:"Dishwash Bar",price:25,unit:"1 piece",cat:"सफाई",emoji:"🧽",photo:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400"},
+{name:"फिनाइल",en:"Floor Cleaner",price:75,unit:"1 litre",cat:"सफाई",emoji:"🧹",photo:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400"},
+{name:"झाड़ू",en:"Broom",price:80,unit:"1 piece",cat:"सफाई",emoji:"🧹",photo:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400"},
+
+{name:"अगरबत्ती",en:"Incense Sticks",price:20,unit:"1 packet",cat:"अन्य",emoji:"🪔",photo:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400"},
+{name:"माचिस",en:"Matchbox",price:2,unit:"1 box",cat:"अन्य",emoji:"🔥",photo:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400"},
+{name:"मोमबत्ती",en:"Candle",price:10,unit:"1 piece",cat:"अन्य",emoji:"🕯️",photo:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400"},
+{name:"प्लास्टिक बाल्टी",en:"Plastic Bucket",price:120,unit:"1 piece",cat:"अन्य",emoji:"🪣",photo:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400"}
+
+];
+
+let cart = [];
+let category = "सभी";
+
+function showProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const area=document.getElementById("products");
+area.innerHTML="";
+
+const list=products.filter(p=>
+(category==="सभी" || p.cat===category) &&
+(p.name.toLowerCase().includes(search) ||
+p.en.toLowerCase().includes(search))
+);
+
+list.forEach(p=>{
+let i=products.indexOf(p);
+area.innerHTML+=`
+<div class="product">
+<img src="${p.photo}" alt="${p.en}"
+onerror="this.outerHTML='<div style=font-size:65px;padding:25px>${p.emoji}</div>'">
+<h3>${p.name}</h3>
+<div class="eng">${p.en}</div>
+<div class="price">₹${p.price}</div>
+<div class="unit">${p.unit}</div>
+<br>
+<button class="add" onclick="addCart(${i})">
++ Add to Cart / कार्ट में डालें
+</button>
+</div>`;
+});
+
+if(list.length===0){
+area.innerHTML="<p>सामान नहीं मिला / No product found</p>";
+}
+}
+
+function filter(cat,btn){
+category=cat;
+document.querySelectorAll(".categories button")
+.forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+showProducts();
+}
+
+function addCart(i){
+let p=products[i];
+let old=cart.find(x=>x.name===p.name);
+
+if(old){old.qty++}
+else{cart.push({...p,qty:1})}
+
+updateCart();
+}
+
+function changeQty(i,n){
+cart[i].qty+=n;
+if(cart[i].qty<=0)cart.splice(i,1);
+updateCart();
+}
+
+function updateCart(){
+let area=document.getElementById("cartItems");
+let total=0,count=0;
+area.innerHTML="";
+
+if(cart.length===0){
+area.innerHTML="आपका कार्ट खाली है। / Your cart is empty.";
+}
+
+cart.forEach((p,i)=>{
+total+=p.price*p.qty;
+count+=p.qty;
+
+area.innerHTML+=`
+<div class="cart-item">
+<div>${p.name}<br>
+<small>${p.en}</small><br>
+₹${p.price} × ${p.qty}</div>
+<div class="qty">
+<button onclick="changeQty(${i},-1)">−</button>
+${p.qty}
+<button onclick="changeQty(${i},1)">+</button>
+</div>
+</div>`;
+});
+
+document.getElementById("total").innerText=total;
+document.getElementById("count").innerText=count;
+}
+
+function orderWhatsApp(){
+if(cart.length===0){
+alert("पहले सामान कार्ट में डालें!");
+return;
+}
+
+let total=0;
+let message="Namaste Ansh Kirana Store! Mujhe ye saman order karna hai:\n\n";
+
+cart.forEach(p=>{
+let amount=p.price*p.qty;
+total+=amount;
+message+=p.name+" ("+p.en+") - "+p.qty+" x "+p.unit+" = Rs."+amount+"\n";
+});
+
+message+="\nTotal Amount: Rs."+total;
+message+="\nKripya order confirm karein.";
+
+let url="https://wa.me/918409972799?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
